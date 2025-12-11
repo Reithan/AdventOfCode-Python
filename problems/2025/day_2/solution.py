@@ -1,6 +1,7 @@
 import argparse
 import re
-import numpy as np
+import math
+#import numpy as np
 
 class Solution:
   filename_real_input = 'real_input.txt'
@@ -25,12 +26,25 @@ class Solution:
     return False
     
   def part1(self):
-    invalid_ids = []
+    # invalid_ids = []
+    invalid_sum:int = 0
     for start, end in self.ranges:
-      for num in range(start, end+1):
-        if self.is_invalid(num, chunk_sizes=[len(str(num))//2]):
-          invalid_ids.append(num)
-    return sum(invalid_ids)
+      # for num in range(start, end+1):
+      #   if self.is_invalid(num, chunk_sizes=[len(str(num))//2]):
+      #     invalid_ids.append(num)
+      def invalid_range(i,j) -> int:
+        digits = int((math.log10(i)+1))
+        start = int(str(int(math.pow(10,digits + 1)))[:(digits + 1)//2]) if digits % 2 != 0 else max(int(str(i)[:digits//2]), int(str(i)[digits//2:]))
+
+        digits = int((math.log10(j)+1))
+        end = int(str(int(math.pow(10,digits) - 1))[digits//2]) if digits % 2 != 0 else min(int(str(j)[digits//2:]), int(str(j)[:digits//2]))
+
+        return (start,end)
+      
+      i,j = invalid_range(start,end)
+      new_sum = sum([int(f"{str(num)}{str(num)}") for num in range(i, j + 1)])
+      invalid_sum += new_sum
+    return invalid_sum
   
   def part2(self):
     invalid_ids = []
