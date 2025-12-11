@@ -1,7 +1,7 @@
 import argparse
 import re
 import math
-#import numpy as np
+import numpy as np
 
 class Solution:
   filename_real_input = 'real_input.txt'
@@ -26,18 +26,14 @@ class Solution:
     return False
     
   def part1(self):
-    # invalid_ids = []
-    invalid_sum:int = 0
+    invalid_sum =  0
     for start, end in self.ranges:
-      # for num in range(start, end+1):
-      #   if self.is_invalid(num, chunk_sizes=[len(str(num))//2]):
-      #     invalid_ids.append(num)
       def invalid_range(i,j) -> int:
         digits = int((math.log10(i)+1))
-        start = int(str(int(math.pow(10,digits + 1)))[:(digits + 1)//2]) if digits % 2 != 0 else max(int(str(i)[:digits//2]), int(str(i)[digits//2:]))
+        start = int(str(int(math.pow(10,digits + 1)))[:(digits + 1)//2]) if digits % 2 != 0 else (int(str(i)[:digits//2]) + 1 if int(str(i)[:digits//2]) < int(str(i)[digits//2:]) else int(str(i)[:digits//2]))
 
         digits = int((math.log10(j)+1))
-        end = int(str(int(math.pow(10,digits) - 1))[digits//2]) if digits % 2 != 0 else min(int(str(j)[digits//2:]), int(str(j)[:digits//2]))
+        end = int(str(int(math.pow(10,digits + 1) - 1))[:digits//2]) if digits % 2 != 0 else (int(str(j)[:digits//2]) - 1 if int(str(j)[:digits//2]) > int(str(j)[digits//2:]) else int(str(j)[:digits//2]))
 
         return (start,end)
       
